@@ -4,6 +4,21 @@
     <h2 class="mb-3">Listado de Alumnos</h2>
     <p class="text-muted">Cantidad de registros: <?php echo $cantidad; ?></p>
 
+    <h3 class="mb-3">Buscar Alumno</h3>
+
+    <form method="GET" action="index.php" class="mb-4">
+        <input type="hidden" name="accion" value="reporte">
+
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" name="busqueda" class="form-control mb-2" placeholder="Buscar por nombre o apellido">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Buscar</button>
+            </div>
+        </div>
+    </form>
+
     <h3 class="mb-3">Registrar Alumno</h3>
 
     <form method="POST" action="index.php?accion=guardar" class="mb-4">

@@ -36,4 +36,4 @@ switch ($accion) {
         $loginCtrl->mostrarFormulario();
         break;
 }
-
+?>

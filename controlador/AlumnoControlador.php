@@ -5,9 +5,16 @@ class AlumnoControlador {
 
     public function consultar(){
         $alumnoModelo = new AlumnoModelo();
-        $alumnos = $alumnoModelo->obtenerTodos();
-        $cantidad = count($alumnos);
 
+        $busqueda = $_GET['busqueda'] ?? null;
+
+        if ($busqueda) {
+            $alumnos = $alumnoModelo->buscarPorNombreApellido($busqueda);
+        } else {
+            $alumnos = $alumnoModelo->obtenerTodos();
+        }
+
+        $cantidad = count($alumnos);
         require_once __DIR__ . '/../vista/listadoAlumnos.php';
     }
 

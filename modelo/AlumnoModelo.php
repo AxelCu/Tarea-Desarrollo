@@ -43,5 +43,28 @@ class AlumnoModelo {
             error_log("Error en AlumnoModelo->insertar - " . $e->getMessage());
         }
     }
+
+    public function buscarPorNombreApellido($texto){
+        try {
+            $conexion = new conexion();
+            $conn = $conexion->conectar();
+
+            $sql = "SELECT Id, Cedula, Nombres, Apellidos, Correo, Telefono, FechaNacimiento
+                    FROM Alumnos
+                    WHERE Nombres LIKE :texto OR Apellidos LIKE :texto
+                    ORDER BY Id";
+
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([
+                ':texto' => '%' . $texto . '%'
+            ]);
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        } catch (PDOException $e) {
+            error_log("Error en buscarPorNombreApellido - " . $e->getMessage());
+            return [];
+        }
+    }
 }
 
