@@ -1,26 +1,15 @@
 <div class="container mt-5">
+    <h3>Registrar Alumno</h3>
 
-    <h4>Registro de alumnos</h4>
+    <form action="index.php?accion=guardar" method="POST">
 
-    <form action="index.php?accion=guardarAlumno" method="post">
-<div class= 
-        <label class="form-label" for="cedula">Cedula</label>
-        <input class="form-control form-control-sm" type="text" name="cedula" required>
+        <input class="form-control mb-2" type="text" name="Cedula" placeholder="Cédula" required>
+        <input class="form-control mb-2" type="text" name="Nombres" placeholder="Nombres" required>
+        <input class="form-control mb-2" type="text" name="Apellidos" placeholder="Apellidos" required>
+        <input class="form-control mb-2" type="email" name="Correo" placeholder="Correo">
+        <input class="form-control mb-2" type="text" name="Telefono" placeholder="Teléfono">
+        <input class="form-control mb-3" type="date" name="FechaNacimiento">
 
-        <label class="form-label" for="nombres">Nombres</label>
-        <input class="form-control form-control-sm" type="text" name="nombres" required>
-
-        <label class="form-label" for="apellidos">Apellidos</label>
-        <input class="form-control form-control-sm" type="text" name="apellidos" required>
-
-        <label class="form-label" for="correo">Correo</label>
-        <input class="form-control form-control-sm" type="email" name="correo" required>
-
-        <label class="form-label" for="telefono">Telefono</label>
-        <input class="form-control form-control-sm" type="text" name="telefono" required>
-
-        <label class="form-label" for="fechaNacimiento">Telefono</label>
-        <input class="form-control form-control-sm" type="text" name="telefono" required>
-
+        <button class="btn btn-success">Guardar</button>
     </form>
 </div>

@@ -1,4 +1,4 @@
-<?php
+<?php 
 session_start();
 
 require_once __DIR__ . '/controlador/LoginControlador.php';
@@ -16,11 +16,19 @@ switch ($accion) {
         break;
 
     case 'reporte':
-        $alumnoCtrl->consultar();
+        $alumnoCtrl->consultar(); // Reporte general
         break;
 
     case 'guardar':
         $alumnoCtrl->guardar();
+        break;
+
+    case 'crear':
+        $alumnoCtrl->crear();
+        break;
+
+    case 'listar':
+        $alumnoCtrl->listar();
         break;
 
     case 'inicio':
@@ -32,8 +40,12 @@ switch ($accion) {
         require_once __DIR__ . '/vista/layout/footer.php';
         break;
 
+    case 'logout':
+        session_destroy();
+        header("Location: index.php");
+        exit;
+
     default:
         $loginCtrl->mostrarFormulario();
         break;
 }
-?>
